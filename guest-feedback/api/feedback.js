@@ -20,8 +20,9 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({error:"Method not allowed."});
   try {
     const data = req.body || {};
+    if (data.website) return res.status(200).json({ok:true});
     const error = validate(data);
-    if (error) return res.status(error === null ? 200 : 400).json(error === null ? {ok:true} : {error});
+    if (error) return res.status(400).json({error});
     const apiKey = process.env.RESEND_API_KEY;
     const from = process.env.EMAIL_FROM;
     if (!apiKey || !from) return res.status(503).json({error:"Feedback delivery is not configured yet. Please try again later."});
