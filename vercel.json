@@ -1,5 +1,5 @@
 {
-  "buildCommand": "echo 'Static feedback site - no build required'",
-  "outputDirectory": "guest-feedback",
+  "buildCommand": "echo 'Guest feedback static site'",
+  "outputDirectory": "public",
   "framework": null
 }
