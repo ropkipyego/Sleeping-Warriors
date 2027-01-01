@@ -27,7 +27,7 @@ function validate(data) {
     if (data[field] != null && (typeof data[field] !== "string" || data[field].length > max)) return "One or more text fields are invalid or too long.";
   }
   if (data.visitDate) {
-    if (typeof data.visitDate !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(data.visitDate) || Number.isNaN(Date.parse(data.visitDate))) return "Please provide a valid visit date.";
+    if (typeof data.visitDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.visitDate) || Number.isNaN(Date.parse(data.visitDate))) return "Please provide a valid visit date.";
   }
   for (const [key, labels] of Object.entries(sections)) {
     const needed = key === "welcome" ||
