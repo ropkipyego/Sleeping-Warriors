@@ -1,11 +1,5 @@
 {
   "buildCommand": "echo 'Static feedback site - no build required'",
   "outputDirectory": "guest-feedback",
-  "framework": null,
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "framework": null
 }
